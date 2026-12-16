@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="607" height="385" viewBox="0 0 607 385" role="img" aria-labelledby="title description">
+  <title id="title">Focal loss vs. binary cross-entropy · Architecture and data flow</title>
+  <desc id="description">data.py 90:10 overlapping blobs → TinyMLP + BCE. data.py 90:10 overlapping blobs → TinyMLP + focal loss. losses.py loss + dL/dz → TinyMLP + BCE. losses.py loss + dL/dz → TinyMLP + focal loss. TinyMLP + BCE → metric table accuracy vs minority recall/F1. TinyMLP + focal loss → metric table accuracy vs minority recall/F1. TinyMLP + BCE → plots.py decision regions + loss curves. TinyMLP + focal loss → plots.py decision regions + loss curves.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+  </defs>
+  <rect x="1" y="1" width="605" height="383" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M142.5,76.34 C142.5,86.06 142.5,96.65 142.5,106.81" class="edge-bg"/><path d="M142.5,76.34 C142.5,86.06 142.5,96.65 142.5,106.81" class="edge"/><polygon class="arrow" points="146.11,106.5 142.5,116.8 138.9,106.5"/></g>
+    <g class="gray"><path d="M226.95,76.5 C254.73,88.83 285.67,102.57 313.69,115.01" class="edge-bg"/><path d="M226.95,76.5 C254.73,88.83 285.67,102.57 313.69,115.01" class="edge"/><polygon class="arrow" points="314.79,111.56 322.74,119.03 311.86,118.15"/></g>
+    <g class="gray"><path d="M317.73,76.5 C289.84,88.83 258.78,102.57 230.65,115.01" class="edge-bg"/><path d="M317.73,76.5 C289.84,88.83 258.78,102.57 230.65,115.01" class="edge"/><polygon class="arrow" points="232.43,118.17 221.55,119.04 229.51,111.57"/></g>
+    <g class="gray"><path d="M402.18,76.34 C402.09,86.06 402,96.65 401.91,106.81" class="edge-bg"/><path d="M402.18,76.34 C402.09,86.06 402,96.65 401.91,106.81" class="edge"/><polygon class="arrow" points="405.52,106.53 401.82,116.8 398.31,106.46"/></g>
+    <g class="gray"><path d="M138.3,189.24 C137.1,198.7 135.75,209.34 134.41,219.95" class="edge-bg"/><path d="M138.3,189.24 C137.1,198.7 135.75,209.34 134.41,219.95" class="edge"/><polygon class="arrow" points="138.03,220.11 133.16,229.87 130.87,219.2"/></g>
+    <g class="gray"><path d="M328.89,189.4 C303.43,201.11 274.12,214.6 245.85,227.6" class="edge-bg"/><path d="M328.89,189.4 C303.43,201.11 274.12,214.6 245.85,227.6" class="edge"/><polygon class="arrow" points="247.39,230.86 236.52,231.89 244.38,224.31"/></g>
+    <g class="gray"><path d="M215.11,189.4 C240.57,201.11 269.88,214.6 298.15,227.6" class="edge-bg"/><path d="M215.11,189.4 C240.57,201.11 269.88,214.6 298.15,227.6" class="edge"/><polygon class="arrow" points="299.63,224.31 307.48,231.89 296.61,230.86"/></g>
+    <g class="gray"><path d="M405.7,189.24 C406.9,198.7 408.25,209.34 409.59,219.95" class="edge-bg"/><path d="M405.7,189.24 C406.9,198.7 408.25,209.34 409.59,219.95" class="edge"/><polygon class="arrow" points="413.13,219.2 410.84,229.87 405.98,220.11"/></g>
+    <g class="ink"><rect class="node" x="1" y="0" width="283" height="76" rx="14"/><circle class="well" cx="32" cy="38" r="20"/><use xlink:href="#i-grid" transform="translate(18.8,24.8) scale(.55)"/><text x="163.5" y="32.5" class="main">data.py</text><text x="163.5" y="55.5" class="sub">90:10 overlapping blobs</text></g>
+    <g class="violet"><rect class="node" x="38.5" y="121" width="208" height="68" rx="14"/><circle class="well" cx="69.5" cy="155" r="20"/><use xlink:href="#i-chip" transform="translate(56.3,141.8) scale(.55)"/><text x="163.5" y="161" class="main">TinyMLP + BCE</text></g>
+    <g class="green"><rect class="node" x="274" y="121" width="255" height="68" rx="14"/><circle class="well" cx="305" cy="155" r="20"/><use xlink:href="#i-bars" transform="translate(291.8,141.8) scale(.55)"/><text x="422.5" y="161" class="main">TinyMLP + focal loss</text></g>
+    <g class="ink"><rect class="node" x="311.5" y="0" width="182" height="76" rx="14"/><circle class="well" cx="342.5" cy="38" r="20"/><use xlink:href="#i-bars" transform="translate(329.3,24.8) scale(.55)"/><text x="423.5" y="32.5" class="main">losses.py</text><text x="423.5" y="55.5" class="sub">loss + dL/dz</text></g>
+    <g class="green"><rect class="node" x="0" y="234" width="253" height="99" rx="14"/><circle class="well" cx="31" cy="283.5" r="20"/><use xlink:href="#i-bars" transform="translate(17.8,270.3) scale(.55)"/><text x="147.5" y="266.5" class="main">metric table</text><text x="147.5" y="289.5" class="sub">accuracy vs minority</text><text x="147.5" y="312.5" class="sub">recall/F1</text></g>
+    <g class="green"><rect class="node" x="280.5" y="234" width="274" height="99" rx="14"/><circle class="well" cx="311.5" cy="283.5" r="20"/><use xlink:href="#i-bars" transform="translate(298.3,270.3) scale(.55)"/><text x="438.5" y="266.5" class="main">plots.py</text><text x="438.5" y="289.5" class="sub">decision regions + loss</text><text x="438.5" y="312.5" class="sub">curves</text></g>
+  </g>
+</svg>
